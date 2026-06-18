@@ -1,0 +1,624 @@
+{
+  "id": "mysql-database-tool",
+  "name": "MySQL Database Tool",
+  "version": "1.2.3",
+  "type": "tool",
+  "description": "UI-configurable MySQL database connection plugin with built-in connection pool",
+  "description_i18n": {
+    "zh-CN": "可UI配置的MySQL数据库连接插件，内置连接池",
+    "en-US": "UI-configurable MySQL database connection plugin with built-in connection pool"
+  },
+  "author": "Custom",
+  "entry": {
+    "backend": "mysql_database.py"
+  },
+  "dependencies": [
+    "pymysql>=1.0.2",
+    "dbutils>=3.0.0"
+  ],
+  "min_version": "1.1.7",
+  "meta": {
+    "tools": [
+      {
+        "name": "execute_sql",
+        "description": "Execute read-only SQL queries on configured MySQL databases.\n\nUse cases:\n  - Query business data: user info, product catalogs, order records, inventory levels\n  - Analytics and reporting: sales trends, user growth, conversion rates, revenue summaries\n  - Lookup operations: check order status, verify customer details, search records\n  - Data validation: confirm data integrity, check for duplicates, verify sync status\n\nConnection selection:\n  - Pass 'connection_name' to choose which database to query (default: \"default\")\n  - Each configured connection has a 'description' indicating its business domain\n  - If the connection_name is not found, the error response lists all available connections with their descriptions so you can pick the right one\n\nSQL safety restrictions:\n  - Only SELECT, WITH, SHOW, DESCRIBE, and EXPLAIN statements are allowed\n  - INSERT, UPDATE, DELETE, DROP, ALTER, CREATE, TRUNCATE, RENAME are blocked\n\nReturns:\n  - Number of rows returned\n  - Column names\n  - Row-by-row results, or a message if no rows match",
+        "icon": "🗄️",
+        "requires_config": true,
+        "config_fields": [
+          {
+            "name": "db1_description",
+            "label": "─── 连接 1 (必填) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db1_name",
+            "label": "名称",
+            "type": "text",
+            "required": true,
+            "default": "default",
+            "placeholder": "default"
+          },
+          {
+            "name": "db1_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": true,
+            "default": "127.0.0.1",
+            "placeholder": "127.0.0.1"
+          },
+          {
+            "name": "db1_port",
+            "label": "端口",
+            "type": "number",
+            "required": true,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db1_user",
+            "label": "用户名",
+            "type": "text",
+            "required": true,
+            "placeholder": "root"
+          },
+          {
+            "name": "db1_password",
+            "label": "密码",
+            "type": "password",
+            "required": true,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db1_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": true,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db1_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db2_description",
+            "label": "─── 连接 2 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db2_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db2_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db2_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db2_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db2_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db2_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db2_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db3_description",
+            "label": "─── 连接 3 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db3_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db3_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db3_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db3_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db3_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db3_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db3_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db4_description",
+            "label": "─── 连接 4 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db4_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db4_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db4_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db4_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db4_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db4_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db4_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "pool_separator",
+            "label": "─── 连接池配置 ───",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "pool_max_connections",
+            "label": "· 最大连接数",
+            "type": "number",
+            "required": false,
+            "default": 10,
+            "min": 1,
+            "max": 100
+          },
+          {
+            "name": "pool_min_cached",
+            "label": "· 最小空闲连接数",
+            "type": "number",
+            "required": false,
+            "default": 2,
+            "min": 0,
+            "max": 50
+          },
+          {
+            "name": "pool_timeout",
+            "label": "· 超时时间(秒)",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "min": 1,
+            "max": 300
+          },
+          {
+            "name": "pool_recycle",
+            "label": "· 连接回收时间(秒)",
+            "type": "number",
+            "required": false,
+            "default": 1800,
+            "min": 60,
+            "max": 86400
+          }
+        ]
+      },
+      {
+        "name": "test_mysql_connection",
+        "description": "Test whether a configured MySQL database connection is reachable.\n\nPass 'connection_name' to select which connection to test (default: \"default\").\nReturns success or failure message with host, port, and database details.",
+        "icon": "🔌",
+        "requires_config": true,
+        "config_fields": [
+          {
+            "name": "db1_description",
+            "label": "─── 连接 1 (必填) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db1_name",
+            "label": "名称 *",
+            "type": "text",
+            "required": true,
+            "default": "default",
+            "placeholder": "default"
+          },
+          {
+            "name": "db1_host",
+            "label": "主机地址 *",
+            "type": "text",
+            "required": true,
+            "default": "127.0.0.1",
+            "placeholder": "127.0.0.1"
+          },
+          {
+            "name": "db1_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db1_user",
+            "label": "用户名 *",
+            "type": "text",
+            "required": true,
+            "placeholder": "root"
+          },
+          {
+            "name": "db1_password",
+            "label": "密码 *",
+            "type": "password",
+            "required": true,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db1_database",
+            "label": "数据库名 *",
+            "type": "text",
+            "required": true,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db1_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db2_description",
+            "label": "─── 连接 2 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db2_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db2_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db2_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db2_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db2_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db2_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db2_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db3_description",
+            "label": "─── 连接 3 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db3_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db3_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db3_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db3_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db3_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db3_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db3_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "db4_description",
+            "label": "─── 连接 4 (可选) ───\n用途描述",
+            "type": "text",
+            "required": false,
+            "placeholder": ""
+          },
+          {
+            "name": "db4_name",
+            "label": "名称",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db4_host",
+            "label": "主机地址",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "db4_port",
+            "label": "端口",
+            "type": "number",
+            "required": false,
+            "default": 3306,
+            "min": 1,
+            "max": 65535,
+            "placeholder": "3306"
+          },
+          {
+            "name": "db4_user",
+            "label": "用户名",
+            "type": "text",
+            "required": false,
+            "placeholder": "root"
+          },
+          {
+            "name": "db4_password",
+            "label": "密码",
+            "type": "password",
+            "required": false,
+            "placeholder": "••••••••"
+          },
+          {
+            "name": "db4_database",
+            "label": "数据库名",
+            "type": "text",
+            "required": false,
+            "placeholder": "my_database"
+          },
+          {
+            "name": "db4_charset",
+            "label": "字符集",
+            "type": "text",
+            "required": false,
+            "default": "utf8mb4",
+            "placeholder": "utf8mb4"
+          },
+          {
+            "name": "pool_separator",
+            "label": "─── 连接池配置 ───",
+            "type": "text",
+            "required": false,
+            "default": "",
+            "placeholder": ""
+          },
+          {
+            "name": "pool_max_connections",
+            "label": "· 最大连接数",
+            "type": "number",
+            "required": false,
+            "default": 10,
+            "min": 1,
+            "max": 100
+          },
+          {
+            "name": "pool_min_cached",
+            "label": "· 最小空闲连接数",
+            "type": "number",
+            "required": false,
+            "default": 2,
+            "min": 0,
+            "max": 50
+          },
+          {
+            "name": "pool_timeout",
+            "label": "· 超时时间(秒)",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "min": 1,
+            "max": 300
+          },
+          {
+            "name": "pool_recycle",
+            "label": "· 连接回收时间(秒)",
+            "type": "number",
+            "required": false,
+            "default": 1800,
+            "min": 60,
+            "max": 86400
+          }
+        ]
+      }
+    ]
+  }
+}
