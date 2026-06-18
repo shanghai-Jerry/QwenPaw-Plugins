@@ -29,9 +29,29 @@
 
 ### 安装
 
-将 `plugins/tool/mysql-database` 目录拷贝到 QwenPaw 插件目录下，安装依赖：
+**方式一：CLI 命令安装（推荐）**
 
 ```bash
+# 从本地目录安装
+qwenpaw plugin install plugins/tool/mysql-database
+
+# 从 Git 仓库安装
+git clone https://github.com/shanghai-Jerry/QwenPaw-Plugins.git
+qwenpaw plugin install QwenPaw-Plugins/plugins/tool/mysql-database
+
+# 强制重新安装
+qwenpaw plugin install plugins/tool/mysql-database --force
+```
+
+> **注意**：插件安装需要 QwenPaw 离线时执行，依赖（`pymysql`、`dbutils`）会由安装程序自动安装。
+
+**方式二：手动安装**
+
+```bash
+# 拷贝插件目录
+cp -r plugins/tool/mysql-database ~/.qwenpaw/plugins/
+
+# 手动安装依赖
 pip install pymysql>=1.0.2 dbutils>=3.0.0
 ```
 
